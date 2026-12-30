@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: mr-tax
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+mrtax:
+  anmeldung:
+    benutzer: ${APP_USER}
+    passwort-hash: ${APP_PASSWORD_HASH}
+
+server:
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        same-site: strict
+        http-only: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  default-produces-media-type: application/json

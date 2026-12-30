@@ -1,0 +1,49 @@
+{
+  "components" : {
+    "schemas" : {
+      "Status" : {
+        "properties" : {
+          "benutzer" : {
+            "type" : "string"
+          },
+          "datenbankSchema" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "benutzer", "datenbankSchema", "version" ],
+        "type" : "object"
+      }
+    }
+  },
+  "info" : {
+    "title" : "mr-tax",
+    "version" : "1"
+  },
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/api/status" : {
+      "get" : {
+        "operationId" : "status",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Status"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "status-controller" ]
+      }
+    }
+  },
+  "servers" : [ {
+    "url" : "/"
+  } ]
+}

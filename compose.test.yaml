@@ -1,0 +1,33 @@
+# Tests mit JDK 25 und einer Wegwerf-Datenbank, siehe scripts/test.sh
+name: mr-tax-test
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U test -d test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  maven:
+    image: maven:3-eclipse-temurin-25
+    user: "${BENUTZER_ID:-1000}:${GRUPPEN_ID:-1000}"
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /projekt/backend
+    volumes:
+      - .:/projekt
+    environment:
+      HOME: /projekt/.cache
+      MAVEN_CONFIG: /projekt/.cache/m2
+      DB_URL: jdbc:postgresql://db:5432/test
+      DB_USER: test
+      DB_PASSWORD: test

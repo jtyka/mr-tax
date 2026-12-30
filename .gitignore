@@ -1,0 +1,15 @@
+.env
+.cache/
+docs/privat/
+backend/target/
+backend/src/main/resources/static/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.idea/
+.vscode/
+.claude/settings.local.json
+# Nie echte Bankdaten oder Belege einchecken
+*.csv
+/belege/
+.playwright-mcp/

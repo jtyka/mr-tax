@@ -1,0 +1,38 @@
+name: mr-tax
+
+services:
+  app:
+    build: .
+    image: mr-tax
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/mrtax
+      DB_USER: mrtax
+      DB_PASSWORD: ${DB_PASSWORD:?fehlt, bitte scripts/einrichten.sh ausführen}
+      APP_USER: ${APP_USER:?fehlt, bitte scripts/einrichten.sh ausführen}
+      APP_PASSWORD_HASH: ${APP_PASSWORD_HASH:?fehlt, bitte scripts/einrichten.sh ausführen}
+      TZ: ${TZ:-Europe/Berlin}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8090}:8080"
+    mem_limit: 768m
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mrtax
+      POSTGRES_USER: mrtax
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?fehlt, bitte scripts/einrichten.sh ausführen}
+    volumes:
+      - datenbank:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mrtax -d mrtax"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  datenbank:
